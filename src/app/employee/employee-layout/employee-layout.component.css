@@ -1,0 +1,135 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(45deg, #5c172c, #c33947); /* ✅ Employee theme */
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  /* Navbar Styling */
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background: linear-gradient(45deg, #5c1736, #c33947);
+    color: white;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+  }
+  .left-nav {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .menu-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: bold;
+  }
+    
+    .menu-btn:hover {
+      color: #ffc8dd;
+    }
+  
+    .admin-title {
+      font-size: 1.8rem;
+      margin: 0;
+    }
+    
+    /* Navbar Links */
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+    
+    .nav-links li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s ease-in-out;
+    }
+    
+    .nav-links li a.active {
+      color: rgb(219, 165, 96);
+    }
+    
+  
+  /* Sidebar Opened */
+  .sidebar.open {
+    width: 250px;
+    padding-left: 1rem;
+  }
+  
+  /* Sidebar Links */
+  .sidebar ul {
+    list-style: none;
+    padding: 0;
+  }
+  
+  .sidebar ul li {
+    padding: 1rem;
+    text-align: center;
+  }
+  
+  .sidebar ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: bold;
+  }
+  
+  .sidebar ul li a:hover {
+    background-color: #3c5465;
+  }
+  
+  /* Logout Button */
+  .sidebar .logout button {
+    width: 100%;
+    padding: 10px;
+    background-color: #ff4b5c;
+    border: none;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+  
+  .sidebar .logout button:hover {
+    background-color: #d93646;
+  }
+  
+  .sidebar {
+    width: 0;
+    height: 100vh;
+    background-color: #49142b;
+    color: white;
+    overflow: hidden;
+    transition: width 0.3s ease-in-out;
+    position: fixed;
+    left: 0;
+    top: 0;
+    padding-top: 2rem;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.2);
+  }
+  .sidebar.open {
+    width: 250px;
+    padding-left: 1rem;
+  }
+  .main-content {
+    flex-grow: 1;
+    padding: 0.5rem;
+    transition: margin-left 0.3s ease-in-out;
+  }
+  .sidebar.open + .main-content {
+    margin-left: 250px;
+  }
+  .main-content.sidebar-open {
+    margin-left: 250px;
+  }
+

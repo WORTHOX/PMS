@@ -1,0 +1,89 @@
+<div class="container" [class.admin-mode]="isAdminMode">
+  <div class="forms-container">
+    <div class="employee-admin">
+      <!-- Employee Form -->
+      <form
+        (ngSubmit)="onEmployeeLogin()"
+        #employeeForm="ngForm"
+        class="employee-form"
+      >
+        <img class="logo" src="assets/drdo.png" alt="Logo" />
+        <h2 class="title">Employee Panel</h2>
+        <div class="input-field">
+          <input
+            type="text"
+            placeholder="Employee ID"
+            name="employeeId"
+            [(ngModel)]="employeeData.employeeId"
+            required
+            />
+            <!-- (input)="employeeData.employeeId = employeeData.employeeId.toUpperCase()" -->
+        </div>
+        <div class="input-field">
+          <input
+            type="password"
+            placeholder="Password"
+            name="password"
+            [(ngModel)]="employeeData.password"
+            required
+          />
+        </div>
+        <p *ngIf="errorMessage" class="error-message">{{ errorMessage }}</p>  <!-- ✅ Show error message -->
+
+        <input type="submit" value="Login" class="btn solid" />
+      </form>
+
+      <!-- Admin Form -->
+      <form
+        (ngSubmit)="onAdminLogin()"
+        #adminForm="ngForm"
+        class="admin-form"
+      >
+        <img class="logo" src="assets/drdo.png" alt="Logo" />
+        <h2 class="title">Admin Panel</h2>
+        <div class="input-field">
+          <input
+            type="text"
+            placeholder="Admin ID"
+            name="adminId"
+            [(ngModel)]="adminData.adminId"
+            required
+            />
+            <!-- (input)="adminData.adminId = adminData.adminId.toUpperCase()"  -->
+        </div>
+        <div class="input-field">
+          <input
+            type="password"
+            placeholder="Password"
+            name="password"
+            [(ngModel)]="adminData.password"
+            required
+          />
+        </div>
+        <p *ngIf="errorMessage" class="error-message">{{ errorMessage }}</p> <!-- ✅ Show error message -->
+        <input type="submit" value="Login" class="btn solid" />
+      </form>
+    </div>
+  </div>
+
+  <div class="panels-container">
+    <div class="panel left-panel">
+      <div class="content">
+        <h3>New here?</h3>
+        <p>Admin Entry is Here!!!</p>
+        <button class="btn transparent" (click)="toggleAdminMode(true)">
+          Admin
+        </button>
+      </div>
+    </div>
+    <div class="panel right-panel">
+      <div class="content">
+        <h3>One of us?</h3>
+        <p>Employees Entry are Here!!!</p>
+        <button class="btn transparent" (click)="toggleAdminMode(false)">
+          Employee
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
